@@ -10,20 +10,13 @@ use Illuminate\Support\Str;
 class CategoryController extends Controller
 {
     // GET /api/categories
-    public function index()
-    {
-        $categories = Category::with('photo')->get();
+ public function index()
+{
+    // Fetch all categories, but only include photo_id (not the full photo relationship)
+    $categories = Category::select(['_id', 'name', 'slug', 'description', 'photo_id'])->get();
 
-        // Append base64 photo preview if exists
-        $categories->transform(function ($cat) {
-            if ($cat->photo) {
-                $cat->photo_preview = 'data:' . $cat->photo->mime_type . ';base64,' . $cat->photo->data;
-            }
-            return $cat;
-        });
-
-        return response()->json($categories, 200);
-    }
+    return response()->json($categories, 200);
+}
 
     // POST /api/categories
     public function store(Request $request)

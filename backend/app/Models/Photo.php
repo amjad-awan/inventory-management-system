@@ -17,5 +17,6 @@ class Photo extends Model
         'data',
         'mime_type',
         'size',
+        
     ];
 }

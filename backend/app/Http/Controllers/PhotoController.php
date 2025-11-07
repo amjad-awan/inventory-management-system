@@ -34,23 +34,39 @@ class PhotoController extends Controller
     }
 
     // GET /api/photos/{id}
-    public function show($id)
-    {
-        $photo = Photo::find($id);
+    // public function show($id)
+    // {
+    //     $photo = Photo::find($id);
 
-        if (!$photo) {
-            return response()->json(['message' => 'Photo not found'], 404);
-        }
+    //     if (!$photo) {
+    //         return response()->json(['message' => 'Photo not found'], 404);
+    //     }
 
-        // Return Base64 data as a viewable URL
-        return response()->json([
-            'id' => $photo->id,
-            'filename' => $photo->filename,
-            'mime_type' => $photo->mime_type,
-            'size' => $photo->size,
-            'base64' => 'data:' . $photo->mime_type . ';base64,' . $photo->data,
-        ]);
+    //     // Return Base64 data as a viewable URL
+    //     return response()->json([
+    //         'id' => $photo->id,
+    //         'filename' => $photo->filename,
+    //         'mime_type' => $photo->mime_type,
+    //         'size' => $photo->size,
+    //         'base64' => 'data:' . $photo->mime_type . ';base64,' . $photo->data,
+    //     ]);
+    // }
+
+    // GET /api/photos/{id}
+public function show($id)
+{
+    $photo = Photo::find($id);
+
+    if (!$photo) {
+        return response()->json(['message' => 'Photo not found'], 404);
     }
+
+    // Return actual image bytes, not JSON
+    return response(base64_decode($photo->data))
+        ->header('Content-Type', $photo->mime_type)
+        ->header('Cache-Control', 'public, max-age=31536000');
+}
+
 
     // DELETE /api/photos/{id}
     public function destroy($id)

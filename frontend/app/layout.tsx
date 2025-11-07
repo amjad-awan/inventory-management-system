@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Sidebar from "@/components/sidebar";
+import { Toaster } from "sonner";
 
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
@@ -15,15 +16,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
+    // 👇 add suppressHydrationWarning to handle minor SSR/client mismatches
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${_geist.className} font-sans antialiased`} suppressHydrationWarning>
         <div className="flex h-screen bg-background">
+          {/* ⚠️ Sidebar likely needs "use client" at its top if it uses hooks */}
           <Sidebar />
           {children}
+          <Toaster richColors position="top-right" />
         </div>
         <Analytics />
       </body>

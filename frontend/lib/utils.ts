@@ -8,7 +8,7 @@ export function cn(...inputs: ClassValue[]) {
 
 
 const CLIENT = axios.create({
-  baseURL: "http://localhost:8000/api", // your Laravel API base URL
+  baseURL: process.env.NEXT_PUBLIC_BASE_URI, 
 });
 
 export {CLIENT};
